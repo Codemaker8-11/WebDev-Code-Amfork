@@ -15,7 +15,7 @@ export async function onRequest(context) {
     return new Response("Method Not Allowed", { status: 405 });
   }
 
-  const apiKey = request.headers.get("X-API-Key") || "";
+  const apiKey = env.GROQ || request.headers.get("X-API-Key") || "";
   if (!apiKey) {
     return new Response(
       `data: ${JSON.stringify({ error: "Groq API Key missing!" })}\n\n`,
